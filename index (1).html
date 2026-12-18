@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Proyek IoT: Pendeteksi Suhu dan Kelembapan</title>
+  <meta name="description" content="Portofolio proyek Internet of Things pendeteksi suhu dan kelembapan (ESP32, DHT22, Blynk) oleh Kelompok 7 XI TKJ A.">
+  <meta name="theme-color" content="#120c24">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238b5cf6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tentang">Lewati ke konten</a>
+
+<!-- ===== NAVBAR (sticky) ===== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home"><span class="dot"></span>Internet of Things</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Navigasi utama">
+    <a href="#home">Home</a>
+    <a href="#tentang">Tentang Proyek</a>
+    <a href="#anggota">Anggota</a>
+    <a href="#prinsip">Prinsip Kerja</a>
+    <a href="#komponen">Komponen</a>
+    <a href="#rangkaian">Rangkaian</a>
+    <a href="#kode">Kode Program</a>
+    <a href="#hasil">Hasil Akhir</a>
+  </nav>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Proyek IoT Pendeteksi Suhu dan Kelembapan</h1>
+    <p class="tagline">XI TKJ A</p>
+    <p>Kelompok 7</p>
+    <ul class="chips" aria-label="Teknologi yang dipakai">
+      <li>ESP32</li><li>DHT22</li><li>WiFi 2.4 GHz</li><li>Blynk</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#tentang">Jelajahi Proyek</a>
+      <a class="btn ghost" href="#anggota">Lihat Anggota</a>
+    </div>
+  </div>
+
+  <!-- Ilustrasi jaringan node IoT -->
+  <svg class="net" viewBox="0 0 400 360" role="img" aria-label="Ilustrasi node IoT yang terhubung ke satu pusat">
+    <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="360"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>
+    <g class="links" fill="none" stroke="url(#g)" stroke-width="1.5">
+      <path d="M200 180 L70 70"/><path d="M200 180 L330 60"/><path d="M200 180 L350 210"/>
+      <path d="M200 180 L260 320"/><path d="M200 180 L60 260"/>
+    </g>
+    <g class="nodes">
+      <circle class="hub" cx="200" cy="180" r="34"/>
+      <circle cx="70" cy="70" r="16"/><circle cx="330" cy="60" r="16"/><circle cx="350" cy="210" r="16"/>
+      <circle cx="260" cy="320" r="16"/><circle cx="60" cy="260" r="16"/>
+    </g>
+    <path class="chip" d="M186 166h28v28h-28zM192 160v6m8-6v6m8-6v6m-24 28v6m8-6v6m8-6v6m-30-22h6m-6 8h6m-6 8h6m22-24h6m-6 8h6m-6 8h6"/>
+  </svg>
+</section>
+
+<!-- ===== TENTANG PROYEK ===== -->
+<section id="tentang" class="reveal">
+  <h2>Tentang Proyek</h2>
+  <div class="grid two">
+    <article class="card"><h3>Latar Belakang</h3><p>Kami ingin membuktikan bahwa dengan teknologi semua bisa dipermudah.</p></article>
+    <article class="card"><h3>Permasalahan</h3><p>Suhu ruangan kerap kali tak bisa dipantau tanpa bantuan alat.</p></article>
+    <article class="card"><h3>Tujuan dan Manfaat</h3><p>Untuk memudahkan memantau suhu ruangan.</p></article>
+    <article class="card"><h3>Fungsi dan Kegunaan Alat</h3><p>Memantau suhu secara digital.</p></article>
+  </div>
+</section>
+
+<!-- ===== TIM PENGEMBANG (tepat 6 anggota) ===== -->
+<section id="anggota" class="reveal">
+  <h2>Tim Pengembang</h2>
+  <div class="grid three">
+    <article class="card member leader"><span class="badge">Ketua</span><div class="avatar">R</div><h3>Rafiq Imam Syuhada Rumanama</h3><p>Perancang proyek, Programmer</p></article>
+    <article class="card member"><div class="avatar">A</div><h3>Alle Alief Arjuna</h3><p>Perancang website, Programmer</p></article>
+    <article class="card member"><div class="avatar">H</div><h3>Hafidz Aryo Juklio Darren</h3><p>Pendukung pendanaan</p></article>
+    <article class="card member"><div class="avatar">S</div><h3>Siva Wulan Septiani</h3><p>Pendukung pendanaan</p></article>
+    <article class="card member"><div class="avatar">N</div><h3>Nadyra Dwi Maharani</h3><p>Pendukung pendanaan</p></article>
+    <article class="card member"><div class="avatar">Y</div><h3>Yulika Titik Rahmawati</h3><p>Pendukung pendanaan</p></article>
+  </div>
+</section>
+
+<!-- ===== PRINSIP DAN CARA KERJA ===== -->
+<section id="prinsip" class="reveal">
+  <h2>Prinsip dan Cara Kerja</h2>
+  <p class="lead">Alur data: DHT22 mengirim ke ESP32, lalu lewat WiFi 2.4 GHz diteruskan ke server Blynk.</p>
+  <ol class="flow">
+    <li class="card"><h3>Baca Sensor</h3><p>DHT22 mengukur suhu dan kelembapan, lalu mengirimnya ke ESP32 lewat pin DATA (GPIO 4). Modul DHT22 sudah punya resistor pull-up, jadi tidak perlu resistor tambahan.</p></li>
+    <li class="card"><h3>Proses ESP32</h3><p>Setiap 2 detik, ESP32 membaca data sensor. Jika pembacaan gagal (NaN), data tidak dikirim.</p></li>
+    <li class="card"><h3>Koneksi Internet</h3><p>ESP32 terhubung ke WiFi 2.4 GHz memakai SSID dan password yang diatur di kode.</p></li>
+    <li class="card"><h3>Blynk</h3><p>ESP32 mengirim data ke Blynk Cloud memakai auth token: V0 untuk suhu, V1 untuk kelembapan. Datanya tampil di aplikasi Blynk pada HP.</p></li>
+  </ol>
+</section>
+
+<!-- ===== ALAT DAN BAHAN ===== -->
+<section id="komponen" class="reveal">
+  <h2>Alat dan Bahan</h2>
+  <div class="grid four">
+    <article class="card part"><div class="thumb"><img src="img/esp32.jpg" alt="Papan mikrokontroler ESP32" width="554" height="554" loading="lazy"></div><h3>ESP32</h3><p><b>Fungsi:</b> mikrokontroler utama dengan WiFi 2.4 GHz bawaan. Membaca sensor, menjalankan program, dan mengirim data ke Blynk. Varian: ESP32 DevKit (modul ESP-WROOM-32).</p></article>
+    <article class="card part"><div class="thumb"><img src="img/dht.jpg" alt="Modul sensor DHT22" width="447" height="447" loading="lazy"></div><h3>Sensor DHT22</h3><p><b>Fungsi:</b> mengukur suhu dan kelembapan udara. Memakai modul 3 pin (VCC, DATA, GND).</p></article>
+    <article class="card part"><div class="thumb"><img src="img/Bread.jpg" alt="Breadboard" width="447" height="447" loading="lazy"></div><h3>Breadboard</h3><p><b>Fungsi:</b> papan percobaan untuk menyusun rangkaian tanpa solder sekaligus dudukan ESP32.</p></article>
+    <article class="card part"><div class="thumb"><img src="img/kabel jump.webp" alt="Kabel jumper" width="800" height="800" loading="lazy"></div><h3>Kabel Jumper</h3><p><b>Fungsi:</b> kabel penghubung antar-komponen. Jenis female-to-female, menyambung pin DHT22 ke pin ESP32.</p></article>
+  </div>
+</section>
+
+<!-- ===== WIRING DIAGRAM ===== -->
+<section id="rangkaian" class="reveal">
+  <h2>Gambar Rangkaian</h2>
+  <figure class="wiring-fig">
+    <button class="wiring zoom" data-group="rangkaian" aria-label="Perbesar gambar rangkaian">
+      <img src="img/wiring.jpg" alt="Wiring diagram: sensor DHT terhubung ke pin 3V3, GND, dan satu pin data ESP32" width="941" height="823" loading="lazy">
+    </button>
+    <figcaption>Wiring diagram proyek. Klik gambar untuk memperbesar.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Komponen</th><th>Pin Komponen</th><th>Pin Mikrokontroler</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>Sensor DHT22</td><td>VCC (+)</td><td>3.3V</td><td>Catu daya positif sensor</td></tr>
+        <tr><td>Sensor DHT22</td><td>DATA / OUT</td><td>GPIO 4</td><td>Jalur sinyal data suhu dan kelembapan</td></tr>
+        <tr><td>Sensor DHT22</td><td>GND (-)</td><td>GND</td><td>Ground bersama antara DHT22 dan board ESP32</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== KODE PROGRAM ===== -->
+<section id="kode" class="reveal">
+  <h2>Kode Program</h2>
+  <div class="code-box">
+    <div class="code-bar"><span>sketch.ino</span><button class="btn small" id="copyBtn">Copy Code</button></div>
+<pre><code id="code">#define BLYNK_TEMPLATE_ID "TMPLxxxxxxxxxx"      // Ganti dengan ID Template Anda
+#define BLYNK_TEMPLATE_NAME "Monitor Suhu"      // Ganti dengan Nama Template
+#define BLYNK_AUTH_TOKEN "xxxxxxxxxxxxxxxxxx"   // Ganti dengan Auth Token Anda
+
+#include &lt;WiFi.h&gt;
+#include &lt;BlynkSimpleEsp32.h&gt;
+#include &lt;DHT.h&gt;
+
+// Konfigurasi WiFi
+char ssid[] = "NamaWiFiAnda";
+char pass[] = "PasswordWiFiAnda";
+
+// Konfigurasi DHT22
+#define DHTPIN 4          // Pin DATA terhubung ke GPIO 4
+#define DHTTYPE DHT22     // Tipe sensor
+DHT dht(DHTPIN, DHTTYPE);
+
+// Timer Blynk
+BlynkTimer timer;
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Memulai Sistem...");
+
+  dht.begin(); // Library DHT otomatis mengaktifkan internal pull-up
+
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+  timer.setInterval(2000L, kirimData); // Kirim data tiap 2 detik (batas aman DHT22)
+}
+
+void loop() {
+  Blynk.run();
+  timer.run();
+}
+
+void kirimData() {
+  float suhu = dht.readTemperature();
+  float kelembapan = dht.readHumidity();
+
+  // Cek jika pembacaan gagal (NaN)
+  if (isnan(suhu) || isnan(kelembapan)) {
+    Serial.println("Gagal membaca sensor DHT!");
+    return;
+  }
+
+  Serial.print("Suhu: "); Serial.print(suhu); Serial.println(" °C");
+  Serial.print("Kelembapan: "); Serial.print(kelembapan); Serial.println(" %");
+
+  // Kirim ke Blynk (Virtual Pin)
+  Blynk.virtualWrite(V0, suhu);       // V0 untuk Suhu
+  Blynk.virtualWrite(V1, kelembapan); // V1 untuk Kelembapan
+}</code></pre>
+  </div>
+  <ul class="explain">
+    <li><b>Konfigurasi di bagian atas:</b> ID template, nama template, dan token Blynk didefinisikan lebih dulu, disusul library WiFi, Blynk, dan DHT. Kredensial WiFi diisi pada <code>ssid</code> dan <code>pass</code>. Sensor DHT22 membaca data lewat GPIO 4.</li>
+    <li><b>Fungsi <code>setup()</code>:</b> mengaktifkan Serial Monitor pada 115200 baud, menyalakan sensor DHT, menghubungkan ESP32 ke WiFi dan Blynk, lalu mengatur timer agar <code>kirimData()</code> dipanggil setiap 2 detik.</li>
+    <li><b>Fungsi <code>loop()</code>:</b> menjalankan <code>Blynk.run()</code> dan <code>timer.run()</code> secara terus-menerus agar koneksi tetap terjaga dan timer berjalan.</li>
+    <li><b>Fungsi <code>kirimData()</code>:</b> membaca suhu dan kelembapan, melewati pengiriman jika pembacaan gagal (NaN), menampilkan nilai di Serial Monitor, lalu mengirimnya ke Blynk: suhu ke V0 dan kelembapan ke V1.</li>
+  </ul>
+</section>
+
+<!-- ===== HASIL AKHIR PROYEK ===== -->
+<section id="hasil" class="reveal">
+  <h2>Hasil Akhir Proyek</h2>
+  <p class="lead">ESP32 dan sensor DHT22 dirakit di atas breadboard dengan kabel jumper, lalu diprogram untuk mengirim suhu (V0) dan kelembapan (V1) ke Blynk setiap 2 detik.</p>
+  <div class="grid three">
+    <figure class="card result">
+      <button class="wiring zoom" data-group="hasil" aria-label="Perbesar gambar hasil akhir 1">
+        <img alt="Foto hasil rakitan: ESP32 di atas breadboard terhubung ke sensor DHT dengan kabel jumper" src="img/Hasil 1.jpeg" width="1600" height="1200" loading="lazy">
+      </button>
+      <figcaption>Tampak atas: ESP32 di breadboard terhubung ke sensor DHT22 lewat tiga kabel jumper.</figcaption>
+    </figure>
+    <figure class="card result">
+      <button class="wiring zoom" data-group="hasil" aria-label="Perbesar gambar hasil akhir 2">
+        <img alt="Foto hasil rakitan dari sisi lain: kabel jumper menghubungkan ESP32 di breadboard ke sensor DHT" src="img/Hasil 2.jpeg" width="1040" height="780" loading="lazy">
+      </button>
+      <figcaption>Rangkaian yang sama dilihat dari sisi lain, sensor berada di samping breadboard.</figcaption>
+    </figure>
+    <figure class="card result">
+      <button class="wiring zoom" data-group="hasil" aria-label="Perbesar gambar hasil akhir 3">
+        <img alt="Foto hasil rakitan: ESP32 di breadboard dan sensor DHT di sampingnya dengan kabel jumper" src="img/hasil 3.jpeg" width="1040" height="780" loading="lazy">
+      </button>
+      <figcaption>Kabel jumper melengkung dari pin ESP32 menuju sensor DHT22.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div>
+    <strong>Grisa / SMK PGRI 1 NGAWI Student</strong>
+    <p>Diketuai oleh Rafiq Imam S. R.</p>
+    <small>&copy; <span id="year">2026</span> Kelompok 7. Dibuat dengan ikhlas dan uang.</small>
+  </div>
+  <button class="btn ghost" id="toTop">Kembali ke Atas</button>
+</footer>
+
+<!-- Lightbox gambar -->
+<dialog id="lightbox" aria-label="Gambar diperbesar">
+  <div class="lb-bar"><span id="lbCount"></span><button class="close" id="lbClose" aria-label="Tutup">Tutup</button></div>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Gambar sebelumnya">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="Gambar berikutnya">&#8250;</button>
+  <p id="lbCap"></p>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
